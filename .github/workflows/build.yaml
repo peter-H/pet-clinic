@@ -32,8 +32,8 @@ jobs:
         path: ~/.m2
         key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
         restore-keys: ${{ runner.os }}-m2
-    - name: Apply Spring Java Format
-      run: ./mvnw -B spring-javaformat:apply
+#    - name: Apply Spring Java Format
+#      run: ./mvnw -B spring-javaformat:apply
 #    - name: Sonar analysis
 #      env:
 #        GITHUB_TOKEN: ${{ secrets.GH_TOKEN_2024 }}  # Needed to get PR information, if any
