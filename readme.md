@@ -1,3 +1,5 @@
+[![Docker Build and Release](https://github.com/peter-H/pet-clinic/actions/workflows/build.yaml/badge.svg)](https://github.com/peter-H/pet-clinic/actions/workflows/build.yaml)
+
 Für den Workshop an Hochschulen, nutzen wir ein frei verfügbares Repository von Spring
   
 # Red Hat Actions - Spring Pet Clinic Sample
