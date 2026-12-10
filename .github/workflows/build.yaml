@@ -11,7 +11,7 @@ jobs:
     name: Compile
     runs-on: ubuntu-24.04
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v4
     - name: Setup Java
       uses: actions/setup-java@v5
       with:
@@ -21,13 +21,13 @@ jobs:
     #### AUFGABE 2: SONAR
     # hier ist der Platz für die Konfiguration der Sonar Analyse
     - name: Cache SonarCloud packages
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.sonar/cache
         key: ${{ runner.os }}-sonar
         restore-keys: ${{ runner.os }}-sonar
     - name: Cache Maven packages
-      uses: actions/cache@v3
+      uses: actions/cache@v4
       with:
         path: ~/.m2
         key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
@@ -36,7 +36,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GH_TOKEN_2024 }}  # Needed to get PR information, if any
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=peter-H_pet-clinic       
+      run: mvn -B verify sonar:sonar -Dsonar.projectKey=peter-H_pet-clinic -Dsonar.organization=peter-H -Dsonar.host.url=https://sonarcloud.io      
     - name: Compile, build and push
       run: |
         #### AUFGABE 3 COMPILE, DOCKER BUILD UND PUSH
