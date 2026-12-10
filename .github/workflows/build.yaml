@@ -38,7 +38,7 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GH_TOKEN_2024 }}  # Needed to get PR information, if any
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=peter-H_pet-clinic -Dsonar.organization=peter-H -Dsonar.host.url=https://sonarcloud.io      
+      run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=peter-H_pet-clinic -Dsonar.organization=peter-h -Dsonar.host.url=https://sonarcloud.io      
     - name: Compile, build and push
       run: |
         #### AUFGABE 3 COMPILE, DOCKER BUILD UND PUSH
