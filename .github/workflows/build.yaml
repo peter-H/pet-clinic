@@ -47,7 +47,7 @@ jobs:
           #docker build --tag peterhertkorn/pet-clinic:latest -f Dockerfile .
           #docker login -u peterhertkorn -p ${{ secrets.DOCKERHUB_TOKEN }}
           #docker image push peterhertkorn/pet-clinic:latest
-          docker build --tag ghcr.io/peter-h/petclinic-jonny:latest -f Dockerfile .
+          docker build --tag ghcr.io/peter-h/pet-clinic:latest -f Dockerfile .
           echo ${{ secrets.GH_TOKEN_2024 }} | docker login ghcr.io -u peter-H --password-stdin
-          docker image push ghcr.io/peter-h/petclinic-jonny:latest
+          docker image push ghcr.io/peter-h/pet-clinic:latest
           
